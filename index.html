@@ -242,6 +242,43 @@
             margin: 15px 0;
             border: 1px solid rgba(16, 185, 129, 0.3);
         }
+
+        .setting-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-toggle:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .toggle-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-icon.active {
+            color: #10b981;
+        }
+
+        .toggle-checkbox {
+            display: none;
+        }
     </style>
 </head>
 <body class="hero-bg text-gray-100 min-h-screen">
@@ -475,26 +512,41 @@
             <div class="mb-6">
                 <h3 class="text-lg font-bold mb-4 text-emerald-300">إعدادات إضافية</h3>
                 
-                <div class="flex items-center justify-between mb-4">
-                    <span>وقف الخسارة التلقائي</span>
+                <div class="setting-toggle">
+                    <div class="toggle-label" onclick="toggleSetting('stopLoss')">
+                        <div class="toggle-icon active" id="stopLoss-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span>وقف الخسارة التلقائي</span>
+                    </div>
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" class="sr-only peer" checked>
+                        <input type="checkbox" class="sr-only peer toggle-checkbox" id="stopLoss-checkbox" checked>
                         <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                     </label>
                 </div>
                 
-                <div class="flex items-center justify-between mb-4">
-                    <span>جني الأرباح التلقائي</span>
+                <div class="setting-toggle">
+                    <div class="toggle-label" onclick="toggleSetting('takeProfit')">
+                        <div class="toggle-icon active" id="takeProfit-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>جني الأرباح التلقائي</span>
+                    </div>
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" class="sr-only peer" checked>
+                        <input type="checkbox" class="sr-only peer toggle-checkbox" id="takeProfit-checkbox" checked>
                         <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                     </label>
                 </div>
                 
-                <div class="flex items-center justify-between">
-                    <span>التداول الليلي</span>
+                <div class="setting-toggle">
+                    <div class="toggle-label" onclick="toggleSetting('nightTrading')">
+                        <div class="toggle-icon" id="nightTrading-icon">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <span>التداول الليلي</span>
+                    </div>
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" class="sr-only peer">
+                        <input type="checkbox" class="sr-only peer toggle-checkbox" id="nightTrading-checkbox">
                         <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                     </label>
                 </div>
@@ -534,12 +586,6 @@
                                 <i class="fas fa-copy"></i>
                             </button>
                         </div>
-                    </div>
-                    
-                    <div class="mt-4 text-center">
-                        <p class="text-emerald-300 mb-2">بعد الإيداع، يرجى التواصل معنا عبر البريد الإلكتروني:</p>
-                        <p class="text-lg font-bold text-white">grid.bitsgp@proton.me</p>
-                        <p class="text-gray-300 text-sm mt-2">لتفعيل حسابك وبدء التداول</p>
                     </div>
                 </div>
                 
@@ -765,22 +811,22 @@
             "هل فيه حد عنده فكرة عن البوتات الأخرى؟",
             "حلو لو في خانة تجارب المستخدمين",
             "من السعودية: يا ريت تعطونا درس سريع اليوم 🇸🇦",
-            "يا جماعة شرايكم أرفع اللوت شوي؟",
+            "يا جماعة شرايكم أرفع اللوت شوي？",
             "حد يضمن الربح؟ لا، لا أحد يضمن 😅",
             "شباب، كيف أفعّل التحقق الثنائي؟",
             "في مشكلة بالـKYC عندي، أحد يساعد؟",
             "اهدي يا ناس، السوق يحتاج عقلانية 😌",
             "واو، إشعار الربح خلاني أصحو من النوم 😴➡️😄",
-            "حد يرسل لي شرح مختصر عن المارجن؟",
+            "حد يرسل لي شرح مختصر عن المارجن？",
             "يا رب يصير سحب اليوم قبل الويكند 🙏",
             "يلا كل واحد يشارك نصيحة للمبتدئين",
             "هههههه التعليقات هنا أحلى من التيليجرام 😂",
-            "يا شباب، شنو عملتوا لما خسرتوا أول مرة؟",
+            "يا شباب، شنو عملتوا لما خسرتوا أول مرة？",
             "قوموا صوّتوا على أفضل توصية اليوم 👍",
             "منورين من الشام، أي نصيحة للرافعة؟ 🇸🇾🇱🇧",
             "يا أخي الواجهة خفّت عليّ وقت التداول ⏱️",
-            "واحد منكم يستخدم روبات تحتوي باكتيست؟",
-            "شباب، مين يريد تجربة إشارة مجانية؟",
+            "واحد منكم يستخدم روبات تحتوي باكتيست？",
+            "شباب، مين يريد تجربة إشارة مجانية？",
             "لازم نراعي إدارة رأس المال، هذا الأهم",
             "الصوت المكثف يزعجني خلّوه هادي",
             "يا سلام، الدعم سريع اليوم 😍",
@@ -788,64 +834,90 @@
             "والله لو نضيف Sticker للكدب والضحك 😂",
             "توني حاط أمر وقف/ربح وانفجر السعر 🙄",
             "هههههه رد من الدعم: \"جارٍ المساعدة\" 😂",
-            "شباب، في من يشرحلي الفرق بين LIMIT و MARKET؟",
+            "شباب، في من يشرحلي الفرق بين LIMIT و MARKET？",
             "منورين، حبيت ميزة السجل التفصيلي",
             "يا ويلكم لو تستمر الرافعة العالية 😬",
             "توقّعوني بعد 10 دقائق أشارك نتيجة الصفقه",
             "لا تأسفون على قليل الربح، المهم الاستمرارية",
-            "منورين من ليبيا 🇱🇾 أي نصائح لكم؟",
-            "وين رابط تحميل تطبيق الموبايل؟",
+            "منورين من ليبيا 🇱🇾 أي نصائح لكم？",
+            "وين رابط تحميل تطبيق الموبايل？",
             "يا شباب التايم فريم 5دق يشتغل معي كويس",
-            "حد يبعث لي شرح سريع عن الـRSI؟",
+            "حد يبعث لي شرح سريع عن الـRSI？",
             "والله لو تكون هناك غرفة صوتية نسمع أصوات الناس 🎧",
-            "شباب، هل البوت يأخذ عمولة من الأرباح؟",
+            "شباب، هل البوت يأخذ عمولة من الأرباح？",
             "صدقوني التجربة أفضل مع خطة واضحة",
             "يا رب الواحد يتعلم من الخساير بسرعة 💪",
             "من مصر: سلام، خلّونا نبدأ بنجرب دلوقتي 🇪🇬",
-            "يا ناس، توصيات يومية أم اسبوعية؟ شنو أفضل؟",
+            "يا ناس، توصيات يومية أم اسبوعية؟ شنو أفضل？",
             "هههههه \"ياهوو\" صوت التنبيه كل دقيقة 😆",
-            "عندي سؤال: كيف أغير البريد؟",
+            "عندي سؤال: كيف أغير البريد？",
             "لا تنسون تسوون باك اب لكلمة السر 🔐",
             "والله لو في ميزة محاكي لليوم الواحد كان حلو",
-            "شباب، أي حد يستخدم مؤشرات هارمونيك؟",
+            "شباب، أي حد يستخدم مؤشرات هارمونيك？",
             "يلا اللي ربح اليوم يكتب رقم بسيط يكفي يفرّحنا",
-            "منورين، شفتوا الرسالة الجديدة عن التحديث؟",
+            "منورين، شفتوا الرسالة الجديدة عن التحديث？",
             "يا الله اذا نزل السحب بتكون فرحة العمر 😅",
-            "حد يبعث نصائح للحد من الانفعالات؟",
+            "حد يبعث نصائح للحد من الانفعالات？",
             "يا أخي، البوت فتح صفقة في ساعة النوم 😴🔔",
             "منورين يا أحلى مجتمع تداول 💪",
-            "أي واحد عنده تجربة سحب عبر العملة الرقمية؟",
+            "أي واحد عنده تجربة سحب عبر العملة الرقمية？",
             "واااه، التعليقات الطويلة تضيع التركيز 🙈",
-            "حلو لو نعمل تصويت: من اللي يستثمر طويل أم قصير؟",
+            "حلو لو نعمل تصويت: من اللي يستثمر طويل أم قصير？",
             "توني فتحت صفقة صغيرة لاختبار الخدمة",
-            "شباب، هل فيه خصم على الرسوم للمشتركين؟",
+            "شباب، هل فيه خصم على الرسوم للمشتركين？",
             "يا ريت لو في قسم خاص للأخطاء الشائعة",
             "نحتاج قناة صوتية للمتابعة الحية",
-            "منورين من تونس 🇹🇳 أحد عنده استراتيجيات للهبوط؟",
+            "منورين من تونس 🇹🇳 أحد عنده استراتيجيات للهبوط？",
             "يا سلام التحديث الأخير حل مشكلة التأخير 👏",
             "يلا كل واحد يشارك فشله وتعليمه منه",
             "هههههه ردودكم تحلي الحلبة 😂",
-            "شباب معي سؤال عن أرباح الليلة، هل تُحتسب فوراً؟",
+            "شباب معي سؤال عن أرباح الليلة، هل تُحتسب فوراً？",
             "لا تنسون تعملون فحص أمان دوري 🔍",
-            "يا جماعة أي مؤشر تحبون أكثر؟ MACD ولا RSI؟",
+            "يا جماعة أي مؤشر تحبون أكثر？ MACD ولا RSI？",
             "توني حولت مبلغ تجريبي واشتغلت الأمور تمام",
             "يا حبيبي لما السعر يصعد وانا ما دخلت😭",
-            "منورين من الأردن 🇯🇴، وين نصائحكم للرافعة؟",
+            "منورين من الأردن 🇯🇴، وين نصائحكم للرافعة？",
             "خلّونا نحط قوانين للمحادثة بسيطة وواضحة",
             "صوت الإشعار خلي الناس تصّحى من النوم 😂🔔",
-            "أي واحد يستخدم نظام نسخ الصفقات؟ كيف النتائج؟",
+            "أي واحد يستخدم نظام نسخ الصفقات؟ كيف النتائج？",
             "يا ريت لو نضيف فلتر للروبع اللي يخلي الجو مرتب",
             "لا تتابعوا العواطف، اتبعوا الخطة بس 😉",
-            "شباب، ايش رايكم نعمل ورشة صغيرة نهاية الأسبوع؟",
-            "منورين، شنو أفضل زوج عملات اليوم؟",
+            "شباب، ايش رايكم نعمل ورشة صغيرة نهاية الأسبوع？",
+            "منورين، شنو أفضل زوج عملات اليوم？",
             "هههههه رد: \"أنا ناسي كلمة السر\" 😅",
             "يا ريت لو نحط تحذير قبل الصفقات الكبيرة",
             "خلّوني أجرب توصية وأرجع أقول شنو صار",
             "يا الله لو الميزات تتحدث بشكل يومي كان أحلى",
             "توني أستخدم تنبيهات السعر، ممتازة وصارت توصلني بسرعة",
-            "شباب، هل في خاصية لحفظ الشارتات؟",  "شباب، هل في خاصية لحفظ الشارتات؟",
+            "شباب، هل في خاصية لحفظ الشارتات？",  "شباب، هل في خاصية لحفظ الشارتات？",
             "يلا سلام، برجع لاحقاً أشارك النتيجة ✌️"
         ];
+
+        // إعدادات التبديل
+        function toggleSetting(settingType) {
+            const icon = document.getElementById(`${settingType}-icon`);
+            const checkbox = document.getElementById(`${settingType}-checkbox`);
+            
+            // تبديل حالة الخيار
+            checkbox.checked = !checkbox.checked;
+            
+            // تحديث مظهر الأيقونة
+            if (checkbox.checked) {
+                icon.classList.add('active');
+                icon.style.color = '#10b981';
+            } else {
+                icon.classList.remove('active');
+                icon.style.color = '#6b7280';
+            }
+            
+            // تحديث التبديل المرئي
+            const toggle = checkbox.nextElementSibling;
+            if (checkbox.checked) {
+                toggle.classList.add('peer-checked:bg-emerald-500');
+            } else {
+                toggle.classList.remove('peer-checked:bg-emerald-500');
+            }
+        }
 
         // Modal Functions
         function showTradeModal() {
